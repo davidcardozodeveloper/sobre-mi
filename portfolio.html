@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Cardozo — Desarrollador de Software</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg3: #161616;
+    --card: #141414;
+    --border: #1f1f1f;
+    --green: #00ff88;
+    --green-dim: #00cc6a;
+    --cyan: #00e5cc;
+    --text: #f0f0f0;
+    --muted: #666;
+    --muted2: #444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--green);
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,229,204,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--green);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero-name {
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    margin-bottom: 0.3rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.35s;
+  }
+
+  .hero-name span { color: var(--green); display: block; }
+
+  .hero-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.05rem;
+    color: var(--cyan);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.5s;
+  }
+
+  .hero-desc {
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.65s;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.8s;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: #000;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary:hover { background: var(--green-dim); transform: translateY(-2px); }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-ghost:hover { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
+
+  .hero-links {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.95s;
+  }
+
+  .hero-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+
+  .hero-link:hover { color: var(--green); }
+
+  .hero-visual { opacity: 0; animation: fadeIn 1s ease forwards 0.5s; }
+
+  .hero-badge {
+    width: 200px; height: 200px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-badge::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+  }
+
+  .hero-badge-icon { font-size: 3rem; }
+
+  .hero-badge-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--green);
+    text-align: center;
+    letter-spacing: 0.08em;
+    padding: 0 1rem;
+  }
+
+  section {
+    padding: 6rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--green);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 3rem;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto;
+  }
+
+  /* SOBRE MI */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .about-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .about-card:hover { border-color: var(--green); }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .about-card:hover::before { opacity: 1; }
+
+  .about-card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+
+  .about-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .about-card p {
+    font-size: 0.97rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .about-card .accent { color: var(--cyan); font-weight: 600; }
+
+  /* EXPERIENCIA */
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .exp-card:hover { border-color: var(--green); }
+
+  .exp-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .exp-title { font-size: 1.25rem; font-weight: 700; }
+  .exp-company { color: var(--green); font-size: 0.97rem; margin-top: 0.2rem; }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--muted);
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .exp-bullets li {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.6;
+    padding-left: 1.4rem;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+  }
+
+  .exp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--cyan);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .exp-link:hover { color: var(--green); }
+
+  /* PROYECTOS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(0,255,136,0.07) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .project-card:hover {
+    border-color: var(--green);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0,255,136,0.15), 0 0 0 1px rgba(0,255,136,0.2);
+  }
+
+  .project-card:hover::after { opacity: 1; }
+
+  .project-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-name { font-size: 1.2rem; font-weight: 700; }
+  .project-org { font-size: 0.9rem; color: var(--cyan); margin-bottom: 1rem; }
+
+  .project-desc {
+    font-size: 0.97rem;
+    color: var(--muted);
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--green);
+    background: rgba(0,255,136,0.07);
+    border: 1px solid rgba(0,255,136,0.2);
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+  }
+
+  .icon-btn {
+    color: var(--muted);
+    font-size: 1.1rem;
+    transition: color 0.2s;
+  }
+
+  .project-card:hover .icon-btn { color: var(--green); }
+
+  /* HABILIDADES */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .skill-card:hover { border-color: rgba(0,255,136,0.3); }
+
+  .skill-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .skill-tag {
+    font-size: 0.92rem;
+    color: var(--text);
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.8rem;
+    border-radius: 6px;
+  }
+
+  /* CONTACTO */
+  #contacto { text-align: center; }
+
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 3.5rem;
+    position: relative;
+    overflow: hidden;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 20%; right: 20%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+  }
+
+  .contact-card h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .contact-card > p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  .contact-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .contact-link:hover { border-color: var(--green); color: var(--green); }
+
+  .contact-link-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 0.1rem;
+    letter-spacing: 0.08em;
+  }
+
+  .contact-link-value { font-size: 0.95rem; }
+
+  /* WHATSAPP */
+  .whatsapp-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 999;
+    background: #25D366;
+    color: #fff;
+    border-radius: 50px;
+    padding: 0.85rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .whatsapp-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 8px 30px rgba(37,211,102,0.55);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--muted2);
+  }
+
+  footer span { color: var(--green); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Reveal — visible por defecto, JS agrega animación */
+  .reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.will-animate { opacity: 0; transform: translateY(24px); }
+  .reveal.animated { opacity: 1; transform: translateY(0); }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about-grid, .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+    .contact-links { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">david.dev</div>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">// Desarrollador de software</p>
+      <h1 class="hero-name">David Emmanuel <span>Cardozo.</span></h1>
+      <p class="hero-role">Laravel · React Native · TypeScript</p>
+      <p class="hero-desc">Técnico universitario en desarrollo de software con formación sólida en el ecosistema Laravel y PHP. Enfocado en código limpio y soluciones innovadoras.</p>
+      <div class="hero-btns">
+        <a href="#proyectos" class="btn-primary">Ver proyectos →</a>
+        <a href="#contacto" class="btn-ghost">Contactarme</a>
+      </div>
+      <div class="hero-links">
+        <a href="https://github.com/davidcardozodeveloper" target="_blank" class="hero-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          github.com/davidcardozodeveloper
+        </a>
+        <a href="https://linkedin.com/in/davidemmanuelcardozo" target="_blank" class="hero-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          linkedin.com/in/davidemmanuelcardozo
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-badge">
+        <div class="hero-badge-icon">⚡</div>
+        <div class="hero-badge-label">Disponible para trabajar</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider" style="max-width:1100px; margin: 0 auto;"></div>
+
+<section id="sobre-mi">
+  <p class="section-tag reveal">// 01 — sobre mí</p>
+  <h2 class="section-title reveal">Un poco sobre mí</h2>
+  <p class="section-sub reveal">Formación y trayectoria</p>
+  <div class="about-grid">
+    <div class="about-card reveal">
+      <div class="about-card-icon">🎓</div>
+      <h3>Educación</h3>
+      <p><span class="accent">Universidad Provincial de Ezeiza</span><br>Técnico universitario en desarrollo de software</p>
+    </div>
+    <div class="about-card reveal">
+      <div class="about-card-icon">💼</div>
+      <h3>Experiencia</h3>
+      <p>Desarrollador en la <span class="accent">Universidad Provincial de Ezeiza</span>, participando en proyectos reales con impacto directo.</p>
+    </div>
+    <div class="about-card reveal">
+      <div class="about-card-icon">🧠</div>
+      <h3>Especialidades</h3>
+      <p>Reconocimiento de voz, integración QR, desarrollo mobile, apps con funcionamiento <span class="accent">offline</span> y generación de reportes.</p>
+    </div>
+    <div class="about-card reveal">
+      <div class="about-card-icon">🌱</div>
+      <h3>Filosofía</h3>
+      <p>Código limpio, buenas prácticas, aprendizaje continuo y resolución de problemas técnicos en proyectos <span class="accent">innovadores</span>.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="max-width:1100px; margin: 0 auto;"></div>
+
+<section id="experiencia">
+  <p class="section-tag reveal">// 02 — experiencia</p>
+  <h2 class="section-title reveal">Experiencia</h2>
+  <p class="section-sub reveal">Proyectos en los que trabajé</p>
+  <div class="exp-list">
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Desarrollador de software</div>
+          <div class="exp-company">Universidad Provincial de Ezeiza — Proyecto Safe Stock</div>
+        </div>
+        <span class="exp-date">Ago 2025 – Dic 2025</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Lideré el desarrollo de una terminal interactiva para trabajadores con reconocimiento de voz para gestión autónoma de préstamos y recursos.</li>
+        <li>Implementé inicio de sesión de alta seguridad mediante códigos QR, DNI y claves personalizadas.</li>
+        <li>Desarrollé un asistente de ayuda con feedback visual y auditivo usando comandos de voz contextuales.</li>
+        <li>Programé funcionalidades para registro y devolución de herramientas por escaneo QR, con exportación masiva de códigos y reportes PDF.</li>
+        <li>Apliqué tests unitarios en procesos críticos y refactoricé el backend y frontend para mejorar la modularidad.</li>
+        <li>Aseguré la integridad de datos con validaciones robustas y manejo detallado de errores en toda la plataforma.</li>
+      </ul>
+      <a href="https://github.com/Jalifimaia/Sistema-de-Gestion-de-recursos-y-Seguridad-en-talleres-y-obras" target="_blank" class="exp-link">Ver proyecto Safe Stock ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="max-width:1100px; margin: 0 auto;"></div>
+
+<section id="proyectos">
+  <p class="section-tag reveal">// 03 — proyectos</p>
+  <h2 class="section-title reveal">Mis proyectos</h2>
+  <p class="section-sub reveal">Cosas que construí</p>
+  <div class="projects-grid">
+    <a href="https://github.com/Jalifimaia/Sistema-de-Gestion-de-recursos-y-Seguridad-en-talleres-y-obras" target="_blank" class="project-card reveal">
+      <div class="project-header">
+        <div class="project-name">Safe Stock</div>
+        <span class="icon-btn">↗</span>
+      </div>
+      <div class="project-org">Universidad Provincial de Ezeiza</div>
+      <p class="project-desc">Terminal interactiva para gestión de inventarios con reconocimiento de voz, autenticación QR, exportación PDF y tests unitarios. Sistema completo de gestión de préstamos de herramientas con asistente de voz contextual.</p>
+      <div class="project-tags">
+        <span class="tag">Laravel</span>
+        <span class="tag">PHP</span>
+        <span class="tag">Bootstrap</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">QR</span>
+        <span class="tag">Jest</span>
+      </div>
+    </a>
+    <a href="https://github.com/davidcardozodeveloper/Almacen" target="_blank" class="project-card reveal">
+      <div class="project-header">
+        <div class="project-name">Sistema de gestión de almacén</div>
+        <span class="icon-btn">↗</span>
+      </div>
+      <div class="project-org">Proyecto personal</div>
+      <p class="project-desc">App móvil integral para gestión de inventarios y ventas offline, con carrito de compras, dashboard de análisis, reportes PDF/Excel y sistema de backup en formato ZIP que preserva base de datos e imágenes.</p>
+      <div class="project-tags">
+        <span class="tag">React Native</span>
+        <span class="tag">Expo</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">Styled Components</span>
+        <span class="tag">AsyncStorage</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="divider" style="max-width:1100px; margin: 0 auto;"></div>
+
+<section id="habilidades">
+  <p class="section-tag reveal">// 04 — habilidades</p>
+  <h2 class="section-title reveal">Habilidades</h2>
+  <p class="section-sub reveal">Stack tecnológico</p>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-cat">Lenguajes & frameworks</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Laravel (PHP)</span>
+        <span class="skill-tag">React Native</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">C#</span>
+        <span class="skill-tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Frontend & UI</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Bootstrap</span>
+        <span class="skill-tag">Styled Components</span>
+        <span class="skill-tag">Responsive Design</span>
+        <span class="skill-tag">Expo Router</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Herramientas</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">NPM</span>
+        <span class="skill-tag">Yarn</span>
+        <span class="skill-tag">Visual Studio</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Testing & calidad</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Jest</span>
+        <span class="skill-tag">Tests unitarios</span>
+        <span class="skill-tag">Refactorización</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Especialidades</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Reconocimiento de voz</span>
+        <span class="skill-tag">Integración QR</span>
+        <span class="skill-tag">Desarrollo mobile</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Gestión</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Agile (Kanban)</span>
+        <span class="skill-tag">Trello</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">AsyncStorage</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="max-width:1100px; margin: 0 auto;"></div>
+
+<section id="contacto">
+  <div class="contact-card reveal">
+    <p class="section-tag" style="text-align:center; margin-bottom:1rem;">// 05 — contacto</p>
+    <h2>¿Trabajamos juntos?</h2>
+    <p>Estoy abierto a oportunidades de trabajo, proyectos freelance o simplemente charlar sobre tecnología. No dudes en escribirme.</p>
+    <a href="mailto:davidcardozoemma@gmail.com" class="btn-primary" style="display:inline-flex; margin:0 auto;">
+      Enviar un email →
+    </a>
+    <div class="contact-links">
+      <a href="mailto:davidcardozoemma@gmail.com" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        <div>
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-value">davidcardozoemma@gmail.com</span>
+        </div>
+      </a>
+      <a href="tel:+5491166201463" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.72 6.72l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <div>
+          <span class="contact-link-label">Teléfono</span>
+          <span class="contact-link-value">+54 9 11 6620-1463</span>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/davidemmanuelcardozo" target="_blank" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <div>
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-value">davidemmanuelcardozo</span>
+        </div>
+      </a>
+      <a href="https://github.com/davidcardozodeveloper" target="_blank" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        <div>
+          <span class="contact-link-label">GitHub</span>
+          <span class="contact-link-value">davidcardozodeveloper</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<a href="https://wa.me/5491166201463" target="_blank" class="whatsapp-btn">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+  </svg>
+  WhatsApp
+</a>
+
+<footer>
+  <p>© 2025 David Emmanuel Cardozo. Todos los derechos reservados.</p>
+  <p>Hecho con <span>♥</span> y mucho código.</p>
+</footer>
+
+<script>
+  // Los elementos .reveal son visibles por defecto (sin JS se ven igual)
+  // JS los oculta y los revela con animación al entrar en viewport
+  const reveals = document.querySelectorAll('.reveal');
+  reveals.forEach(el => el.classList.add('will-animate'));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.remove('will-animate');
+          entry.target.classList.add('animated');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
